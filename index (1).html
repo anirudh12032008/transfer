@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REBUILD — stop using it. rebuild it.</title>
+    <meta
+      name="description"
+      content="A program where teenagers rebuild real products from scratch and earn dev tools, hardware, and merch."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=Geist+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Bricolage Grotesque"', "sans-serif"],
+              mono: ['"Geist Mono"', "monospace"],
+            },
+            colors: {
+              ink: "#18120e",
+              paper: "#fdf8f2",
+              warm: "#f5ede0",
+              line: "#e2d5c3",
+              muted: "#9a8878",
+              accent: "#e85d2f",
+              forest: "#2d6a4f",
+              sun: "#f4c842",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="text-ink">
+    <!-- ── NAV ── -->
+    <nav class="navbar">
+      <div class="flex items-center gap-3">
+        <img
+          style="margin-top: -20px"
+          width="150px"
+          height="150px"
+          src="https://assets.hackclub.com/flag-orpheus-top.svg"
+          alt=""
+        />
+      </div>
+      <div
+        class="navbar-middle hidden md:flex items-center gap-8 font-display text-sm text-muted"
+      >
+        <a href="#how" class="hover:text-ink transition-colors">how it works</a>
+        <a href="#tracks" class="hover:text-ink transition-colors">tracks</a>
+        <a href="#shop" class="hover:text-ink transition-colors">shop</a>
+        <a href="#faq" class="hover:text-ink transition-colors">faq</a>
+      </div>
+      <a
+        href="#apply"
+        class="font-mono text-xs font-medium bg-accent text-white px-4 py-2 rounded-md hover:bg-[#c94e23] transition-colors"
+        >apply →</a
+      >
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section
+      class="relative min-h-[100vh] flex flex-col items-center justify-center text-center px-6 border-b-2 border-ink overflow-hidden"
+    >
+      <!-- background grid lines -->
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="
+          background-image:
+            linear-gradient(#e2d5c3 1px, transparent 1px),
+            linear-gradient(90deg, #e2d5c3 1px, transparent 1px);
+          background-size: 48px 48px;
+          opacity: 0.35;
+        "
+      ></div>
+
+      <!-- floating bits label top-left -->
+      <div
+        style="top: 100px"
+        class="absolute left-8 hidden md:flex items-center gap-2 font-mono text-[11px] text-muted float"
+      >
+        <span
+          class="pulse-dot w-2 h-2 rounded-full bg-forest inline-block"
+        ></span>
+        50 spots · ages 18 &amp; under
+      </div>
+
+      <!-- top-right label -->
+      <div
+        style="top: 100px"
+        class="absolute right-8 hidden md:block font-mono text-[11px] text-muted float"
+        style="animation-delay: 0.8s"
+      >
+        cohort 01 · rolling apps
+      </div>
+
+      <!-- THE TITLE -->
+      <div class="relative z-10 mb-10">
+        <img src="Rebuild.svg" alt="" />
+      </div>
+
+      <!-- Tagline -->
+      <p
+        class="relative z-10 font-display font-medium text-muted leading-snug mb-10 max-w-lg"
+        style="font-size: clamp(1.1rem, 2.4vw, 1.4rem)"
+      >
+        You ship a working alternative to a real product.<br />
+        <span class="text-ink font-semibold"
+          >We ship you the tools to keep building.</span
+        >
+      </p>
+
+      <!-- CTA -->
+      <div class="relative z-10 flex gap-3 flex-wrap justify-center">
+        <a
+          href="#apply"
+          class="btn-glow font-display font-bold text-base bg-accent text-white px-8 py-3.5 rounded-xl border-2 border-accent"
+        >
+          start rebuilding →
+        </a>
+        <a
+          href="#how"
+          class="font-display text-sm text-muted border-2 border-line px-6 py-3.5 rounded-xl hover:border-ink hover:text-ink transition-colors"
+        >
+          how does it work?
+        </a>
+      </div>
+
+      <!-- bottom scroll nudge -->
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 font-mono text-[10px] text-muted tracking-widest float"
+        style="animation-delay: 1.2s"
+      >
+        scroll
+        <svg width="12" height="16" viewBox="0 0 12 16" fill="none">
+          <path
+            d="M6 1v12M1 9l5 6 5-6"
+            stroke="#9a8878"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ── TICKER ── -->
+    <div class="bg-sun border-b-2 border-ink overflow-hidden py-3 select-none">
+      <div class="ticker-track">
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >basic spotify client
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >figma multiplayer
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >DIY iPod with display
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >notion clone <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >spotify offline mode
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >premium synth plugin
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >google home alternative
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >LibrePods firmware
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >basic spotify client
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >figma multiplayer
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >DIY iPod with display
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >notion clone <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >spotify offline mode
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >premium synth plugin
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >google home alternative
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+        <span class="font-mono text-sm text-ink px-8 whitespace-nowrap"
+          >LibrePods firmware
+          <span class="text-accent ml-3 text-xs">★</span></span
+        >
+      </div>
+    </div>
+
+    <!-- ── THE IDEA ── -->
+    <section class="px-6 md:px-12 py-28 border-b-2 border-ink">
+      <div class="max-w-4xl mx-auto">
+        <div class="reveal grid md:grid-cols-2 gap-16 items-center">
+          <div>
+            <p
+              class="font-mono text-[11px] text-muted uppercase tracking-widest mb-4"
+            >
+              the idea
+            </p>
+            <h2
+              class="font-display font-extrabold leading-[1.05] tracking-tight mb-6"
+              style="font-size: clamp(2.4rem, 5vw, 3.8rem)"
+            >
+              you've used it<br />a thousand times.<br />
+              <span class="scratch relative inline-block" style="color: #18120e"
+                >you have no idea<br />how it works.</span
+              >
+            </h2>
+            <p
+              class="font-display text-base text-muted leading-relaxed max-w-sm"
+            >
+              Rebuilding something from scratch is the fastest way to actually
+              understand it. Every shortcut they took, every tradeoff they made
+              — you'll hit all of them.
+            </p>
+          </div>
+          <div class="flex flex-col gap-3 reveal delay-1">
+            <!-- locked features cards -->
+            <div class="border-2 border-line rounded-2xl px-5 py-4 bg-warm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display font-semibold text-sm">Spotify</span>
+                <span
+                  class="font-mono text-[10px] text-accent border border-accent/30 bg-accent/5 px-2 py-0.5 rounded"
+                  >locked</span
+                >
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="paywall-item font-mono text-xs">
+                  offline downloads
+                </div>
+                <div
+                  class="paywall-item font-mono text-xs"
+                  style="transition-delay: 0.2s"
+                >
+                  hi-fi audio quality
+                </div>
+                <div
+                  class="paywall-item font-mono text-xs"
+                  style="transition-delay: 0.4s"
+                >
+                  no shuffle-lock on mobile
+                </div>
+              </div>
+            </div>
+            <div class="border-2 border-line rounded-2xl px-5 py-4 bg-warm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display font-semibold text-sm">Figma</span>
+                <span
+                  class="font-mono text-[10px] text-accent border border-accent/30 bg-accent/5 px-2 py-0.5 rounded"
+                  >locked</span
+                >
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="paywall-item font-mono text-xs">
+                  multiplayer editing
+                </div>
+                <div
+                  class="paywall-item font-mono text-xs"
+                  style="transition-delay: 0.2s"
+                >
+                  full version history
+                </div>
+                <div
+                  class="paywall-item font-mono text-xs"
+                  style="transition-delay: 0.4s"
+                >
+                  advanced prototyping
+                </div>
+              </div>
+            </div>
+            <div class="border-2 border-line rounded-2xl px-5 py-4 bg-warm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display font-semibold text-sm"
+                  >Your keyboard firmware</span
+                >
+                <span
+                  class="font-mono text-[10px] text-accent border border-accent/30 bg-accent/5 px-2 py-0.5 rounded"
+                  >proprietary</span
+                >
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="paywall-item font-mono text-xs">
+                  custom key remapping
+                </div>
+                <div
+                  class="paywall-item font-mono text-xs"
+                  style="transition-delay: 0.2s"
+                >
+                  macro programming
+                </div>
+                <div
+                  class="paywall-item font-mono text-xs"
+                  style="transition-delay: 0.4s"
+                >
+                  open source layout
+                </div>
+              </div>
+            </div>
+            <div class="font-mono text-xs text-center text-accent mt-1">
+              → rebuild it. make it free.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HOW IT WORKS ── -->
+    <section id="how" class="px-6 md:px-12 py-28 bg-warm border-b-2 border-ink">
+      <div class="max-w-3xl mx-auto">
+        <p
+          class="font-mono text-[11px] text-muted uppercase tracking-widest mb-4 reveal"
+        >
+          how it works
+        </p>
+        <h2
+          class="font-display font-extrabold tracking-tight mb-14 reveal delay-1"
+          style="font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05"
+        >
+          four steps.<br />no gatekeeping.
+        </h2>
+        <div
+          class="border-2 border-ink rounded-2xl overflow-hidden reveal delay-2"
+        >
+          <div
+            class="step border-b-2 border-ink flex gap-6 px-7 py-6 items-start"
+          >
+            <span class="font-mono text-xs text-muted w-7 flex-shrink-0 pt-0.5"
+              >01</span
+            >
+            <div>
+              <div class="font-display font-bold text-base mb-1">
+                pick something you genuinely use
+              </div>
+              <div class="font-display text-sm text-muted leading-relaxed">
+                Spotify, Figma, Google Home — something you know well enough to
+                notice every small decision the original team made. Intimacy
+                with the product is the whole point.
+              </div>
+            </div>
+          </div>
+          <div
+            class="step border-b-2 border-ink flex gap-6 px-7 py-6 items-start"
+          >
+            <span class="font-mono text-xs text-muted w-7 flex-shrink-0 pt-0.5"
+              >02</span
+            >
+            <div>
+              <div class="font-display font-bold text-base mb-1">
+                pick source or unbound. start building.
+              </div>
+              <div class="font-display text-sm text-muted leading-relaxed">
+                Source = rebuild the free core. Unbound = crack open the paywall
+                and make it open source. Both need working code and a real demo.
+              </div>
+            </div>
+          </div>
+          <div
+            class="step border-b-2 border-ink flex gap-6 px-7 py-6 items-start"
+          >
+            <span class="font-mono text-xs text-muted w-7 flex-shrink-0 pt-0.5"
+              >03</span
+            >
+            <div>
+              <div class="font-display font-bold text-base mb-1">
+                log your hours
+              </div>
+              <div class="font-display text-sm text-muted leading-relaxed">
+                Coding → Hackatime (runs silently in your editor). Hardware or
+                art → Lapse, which syncs directly to Hackatime. Every hour earns
+                bits at your track rate.
+              </div>
+            </div>
+          </div>
+          <div class="step flex gap-6 px-7 py-6 items-start">
+            <span class="font-mono text-xs text-muted w-7 flex-shrink-0 pt-0.5"
+              >04</span
+            >
+            <div>
+              <div class="font-display font-bold text-base mb-1">
+                ship it. write about it. collect bits.
+              </div>
+              <div class="font-display text-sm text-muted leading-relaxed">
+                Live demo URL or hardware build video. GitHub repo with real
+                commits. Public post showcasing what you built. That's the whole
+                checklist.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TRACKS ── -->
+    <section id="tracks" class="px-6 md:px-12 py-28 border-b-2 border-ink">
+      <div class="max-w-4xl mx-auto">
+        <p
+          class="font-mono text-[11px] text-muted uppercase tracking-widest mb-4 reveal"
+        >
+          the tracks
+        </p>
+        <h2
+          class="font-display font-extrabold tracking-tight mb-14 reveal delay-1"
+          style="font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05"
+        >
+          two ways to rebuild.
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-4 mb-4 reveal delay-2">
+          <!-- Source -->
+          <div class="border-2 border-ink rounded-2xl p-8 bg-paper wobble">
+            <div
+              class="inline-block font-mono text-[10px] uppercase tracking-widest text-muted border border-line px-3 py-1 rounded-full mb-7"
+            >
+              Source Track
+            </div>
+            <div
+              class="font-display font-extrabold text-forest mb-1"
+              style="font-size: 3.5rem; line-height: 1"
+            >
+              7
+            </div>
+            <div class="font-mono text-xs text-muted mb-6">
+              bits / hr &nbsp;≈ $3.50
+            </div>
+            <div class="font-display font-bold text-lg mb-2">
+              Rebuild the free core
+            </div>
+            <p class="font-display text-sm text-muted leading-relaxed mb-6">
+              Recreate what a product does for free. The essential,
+              public-facing stuff.
+            </p>
+            <div class="border-t border-line pt-5 space-y-2">
+              <div
+                class="font-display text-sm text-muted pl-4 relative before:content-['→'] before:absolute before:left-0 before:text-accent before:text-xs"
+              >
+                A basic Spotify client
+              </div>
+              <div
+                class="font-display text-sm text-muted pl-4 relative before:content-['→'] before:absolute before:left-0 before:text-accent before:text-xs"
+              >
+                A minimal Notion clone
+              </div>
+              <div
+                class="font-display text-sm text-muted pl-4 relative before:content-['→'] before:absolute before:left-0 before:text-accent before:text-xs"
+              >
+                A portable media player (DIY iPod)
+              </div>
+            </div>
+          </div>
+
+          <!-- Unbound -->
+          <div
+            class="border-2 border-ink rounded-2xl p-8 bg-ink text-paper wobble"
+          >
+            <div
+              class="inline-block font-mono text-[10px] uppercase tracking-widest text-white/40 border border-white/15 px-3 py-1 rounded-full mb-7"
+            >
+              Unbound Track
+            </div>
+            <div
+              class="font-display font-extrabold text-sun mb-1"
+              style="font-size: 3.5rem; line-height: 1"
+            >
+              9
+            </div>
+            <div class="font-mono text-xs text-white/40 mb-6">
+              bits / hr &nbsp;≈ $4.50
+            </div>
+            <div class="font-display font-bold text-lg mb-2 text-paper">
+              Rebuild the paywall
+            </div>
+            <p class="font-display text-sm text-white/55 leading-relaxed mb-6">
+              Rebuild something normally locked behind a subscription — make it
+              free and open source.
+            </p>
+            <div class="border-t border-white/10 pt-5 space-y-2">
+              <div
+                class="font-display text-sm text-white/55 pl-4 relative before:content-['→'] before:absolute before:left-0 before:text-sun before:text-xs"
+              >
+                Figma's multiplayer editing
+              </div>
+              <div
+                class="font-display text-sm text-white/55 pl-4 relative before:content-['→'] before:absolute before:left-0 before:text-sun before:text-xs"
+              >
+                Spotify's offline mode
+              </div>
+              <div
+                class="font-display text-sm text-white/55 pl-4 relative before:content-['→'] before:absolute before:left-0 before:text-sun before:text-xs"
+              >
+                A premium synth plugin, open sourced
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Viral boost -->
+        <div
+          class="reveal delay-3 border-2 border-dashed border-line rounded-2xl p-6 flex flex-col sm:flex-row gap-5 items-start sm:items-center bg-warm"
+        >
+          <div class="text-3xl flex-shrink-0">⚡</div>
+          <div class="flex-1">
+            <div class="font-display font-bold text-base mb-1">
+              Viral Boost — flat +50 bits
+            </div>
+            <p class="font-display text-sm text-muted leading-relaxed">
+              500 Reddit upvotes, 200 GitHub stars, or trending on GitHub →
+              automatic 50-bit bonus on top of everything else. LibrePods
+              energy. Your project can do that.
+            </p>
+          </div>
+          <div class="flex gap-6 flex-shrink-0 text-center">
+            <div>
+              <div class="font-display font-extrabold text-2xl">500</div>
+              <div class="font-mono text-[9px] text-muted mt-0.5">
+                Reddit<br />upvotes
+              </div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-2xl">200</div>
+              <div class="font-mono text-[9px] text-muted mt-0.5">
+                GitHub<br />stars
+              </div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-2xl">#1</div>
+              <div class="font-mono text-[9px] text-muted mt-0.5">
+                Trending<br />on GitHub
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SHOP ── -->
+    <section
+      id="shop"
+      class="px-6 md:px-12 py-28 bg-warm border-b-2 border-ink"
+    >
+      <div class="max-w-4xl mx-auto">
+        <p
+          class="font-mono text-[11px] text-muted uppercase tracking-widest mb-4 reveal"
+        >
+          bits &amp; the shop
+        </p>
+        <h2
+          class="font-display font-extrabold tracking-tight mb-3 reveal delay-1"
+          style="font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05"
+        >
+          spend bits on stuff<br />that helps you build more.
+        </h2>
+        <p
+          class="font-display text-base text-muted leading-relaxed mb-14 max-w-lg reveal delay-2"
+        >
+          Every hour you code earns Bits. Sticker ships free when you ship your
+          project. Everything else is yours to pick.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-4 reveal delay-2">
+          <!-- Dev tools -->
+          <div class="border-2 border-ink rounded-2xl overflow-hidden bg-paper">
+            <div
+              class="bg-forest text-paper font-mono text-xs uppercase tracking-widest px-5 py-3"
+            >
+              Dev tools
+            </div>
+            <div>
+              <div
+                class="shop-item flex justify-between items-center px-5 py-3.5 border-b border-line"
+              >
+                <span class="font-display text-sm">GitHub Pro</span>
+                <span
+                  class="font-mono text-xs bg-sun text-ink px-2 py-0.5 rounded font-medium"
+                  >20 bits</span
+                >
+              </div>
+              <div
+                class="shop-item flex justify-between items-center px-5 py-3.5 border-b border-line"
+              >
+                <span class="font-display text-sm">$10 domain credits</span>
+                <span
+                  class="font-mono text-xs bg-sun text-ink px-2 py-0.5 rounded font-medium"
+                  >20 bits</span
+                >
+              </div>
+              <div
+                class="shop-item flex justify-between items-center px-5 py-3.5 border-b border-line"
+              >
+                <span class="font-display text-sm">$10 hosting credits</span>
+                <span
+                  class="font-mono text-xs bg-sun text-ink px-2 py-0.5 rounded font-medium"
+                  >20 bits</span
+                >
+              </div>
+              <div
+                class="shop-item flex justify-between items-center px-5 py-3.5"
+              >
+                <span class="font-display text-sm"
+                  >$25 cloud / VPS credits</span
+                >
+                <span
+                  class="font-mono text-xs bg-sun text-ink px-2 py-0.5 rounded font-medium"
+                  >50 bits</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Hardware -->
+          <div class="border-2 border-ink rounded-2xl overflow-hidden bg-paper">
+            <div
+              class="bg-ink text-paper font-mono text-xs uppercase tracking-widest px-5 py-3"
+            >
+              Hardware
+            </div>
+            <div>
+              <div
+                class="shop-item flex justify-between items-center px-5 py-3.5 border-b border-line"
+              >
+                <span class="font-display text-sm">USB Drive</span>
+                <span
+                  class="font-mono text-xs bg-sun text-ink px-2 py-0.5 rounded font-medium"
+                  >10 bits</span
+                >
+              </div>
+              <div
+                class="shop-item flex justify-between items-center px-5 py-3.5 border-b border-line"
+              >
+                <span class="font-display text-sm">USB Hub</span>
+                <span
+                  class="font-mono text-xs bg-sun text-ink px-2 py-0.5 rounded font-medium"
+                  >20 bits</span
+                >
+              </div>
+              <div
+                class="shop-item flex justify-between items-center px-5 py-3.5 border-b border-line"
+              >
+                <span class="font-display text-sm">$10 PCB credits</span>
+                <span
+                  class="font-mono text-xs bg-sun text-ink px-2 py-0.5 rounded font-medium"
+                  >20 bits</span
+                >
+              </div>
+              <div
+                class="shop-item flex justify-between items-center px-5 py-3.5 border-b border-line"
+              >
+                <span class="font-display text-sm">Raspberry Pi Zero 2W</span>
+                <span
+                  class="font-mono text-xs bg-sun text-ink px-2 py-0.5 rounded font-medium"
+                  >30 bits</span
+                >
+              </div>
+              <div
+                class="shop-item flex justify-between items-center px-5 py-3.5 border-b border-line"
+              >
+                <span class="font-display text-sm">ESP32 Starter Kit</span>
+                <span
+                  class="font-mono text-xs bg-sun text-ink px-2 py-0.5 rounded font-medium"
+                  >50 bits</span
+                >
+              </div>
+              <div
+                class="shop-item flex justify-between items-center px-5 py-3.5"
+              >
+                <span class="font-display text-sm">Raspberry Pi 4 (4GB)</span>
+                <span
+                  class="font-mono text-xs bg-sun text-ink px-2 py-0.5 rounded font-medium"
+                  >100 bits</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Merch -->
+          <div class="flex flex-col gap-4">
+            <div
+              class="border-2 border-ink rounded-2xl overflow-hidden bg-paper flex-1"
+            >
+              <div
+                class="bg-accent text-white font-mono text-xs uppercase tracking-widest px-5 py-3"
+              >
+                Merch
+              </div>
+              <div
+                class="shop-item flex justify-between items-center px-5 py-3.5 border-b border-line"
+              >
+                <div>
+                  <div class="font-display text-sm">Sticker pack</div>
+                  <div class="font-mono text-[10px] text-forest">
+                    first one's on us
+                  </div>
+                </div>
+                <span
+                  class="font-mono text-xs bg-forest text-white px-2 py-0.5 rounded font-medium"
+                  >free</span
+                >
+              </div>
+              <div
+                class="shop-item flex justify-between items-center px-5 py-3.5"
+              >
+                <span class="font-display text-sm">Custom REBUILD tee</span>
+                <span
+                  class="font-mono text-xs bg-sun text-ink px-2 py-0.5 rounded font-medium"
+                  >40 bits</span
+                >
+              </div>
+            </div>
+
+            <!-- Tee special card -->
+            <div class="tilt border-2 border-ink rounded-2xl p-5 bg-sun">
+              <div
+                class="font-mono text-[10px] uppercase tracking-widest text-ink/50 mb-3"
+              >
+                one of a kind
+              </div>
+              <div
+                class="font-display font-extrabold text-xl leading-tight mb-2"
+              >
+                "I rebuilt my own Spotify."
+              </div>
+              <div class="font-display text-sm text-ink/60 leading-relaxed">
+                Your tee is printed with exactly what you built. No two are the
+                same.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section id="faq" class="px-6 md:px-12 py-28 border-b-2 border-ink">
+      <div class="max-w-3xl mx-auto">
+        <p
+          class="font-mono text-[11px] text-muted uppercase tracking-widest mb-4 reveal"
+        >
+          faq
+        </p>
+        <h2
+          class="font-display font-extrabold tracking-tight mb-12 reveal delay-1"
+          style="font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05"
+        >
+          common questions.
+        </h2>
+
+        <div
+          class="border-2 border-ink rounded-2xl overflow-hidden reveal delay-2"
+          id="faq-list"
+        >
+          <!-- items injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SPREAD ── -->
+    <section class="px-6 md:px-12 py-28 bg-warm border-b-2 border-ink">
+      <div class="max-w-4xl mx-auto">
+        <p
+          class="font-mono text-[11px] text-muted uppercase tracking-widest mb-4 reveal"
+        >
+          how it spreads
+        </p>
+        <h2
+          class="font-display font-extrabold tracking-tight mb-4 reveal delay-1"
+          style="font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05"
+        >
+          the projects are<br />the marketing.
+        </h2>
+        <p
+          class="font-display text-base text-muted leading-relaxed max-w-xl mb-14 reveal delay-2"
+        >
+          A teenager posting "I built a free alternative to Figma" with a
+          working demo is more compelling than any announcement. Every shipped
+          project is outreach.
+          <strong class="text-ink font-semibold"
+            >LibrePods is the reference for what this looks like at its
+            best.</strong
+          >
+        </p>
+        <div class="grid md:grid-cols-2 gap-10 reveal delay-2">
+          <div>
+            <div
+              class="font-display font-bold text-base pb-3 border-b-2 border-line mb-5"
+            >
+              where it spreads
+            </div>
+            <div class="space-y-4">
+              <div
+                class="font-display text-sm text-muted leading-relaxed pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-line"
+              >
+                r/selfhosted, r/FOSS, r/webdev, r/learnprogramming,
+                r/raspberry_pi — "I built a free alternative to X" does the work
+              </div>
+              <div
+                class="font-display text-sm text-muted leading-relaxed pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-line"
+              >
+                GitHub trending — we help with READMEs and repo tagging so your
+                project spreads on its own
+              </div>
+              <div
+                class="font-display text-sm text-muted leading-relaxed pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-line"
+              >
+                Hacker News, GitHub Discussions, indie hacker communities
+              </div>
+              <div
+                class="font-display text-sm text-muted leading-relaxed pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-line"
+              >
+                Creators: Fireship, ThePrimeagen, Theo, Low Level Learning,
+                NetworkChuck
+              </div>
+            </div>
+          </div>
+          <div>
+            <div
+              class="font-display font-bold text-base pb-3 border-b-2 border-line mb-5"
+            >
+              how we kick it off
+            </div>
+            <div class="space-y-4">
+              <div
+                class="font-display text-sm text-muted leading-relaxed pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-line"
+              >
+                Direct outreach to strong builders — Hack Club participants,
+                open source teens — to seed the first projects
+              </div>
+              <div
+                class="font-display text-sm text-muted leading-relaxed pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-line"
+              >
+                Launch 5–10 example rebuilds publicly to show what "good"
+                actually looks like
+              </div>
+              <div
+                class="font-display text-sm text-muted leading-relaxed pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-line"
+              >
+                Post in hacker communities where "build a free alternative to X"
+                naturally spreads
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── APPLY ── -->
+    <section
+      id="apply"
+      class="bg-ink text-paper px-6 py-32 text-center border-b-2 border-ink"
+    >
+      <div class="max-w-xl mx-auto">
+        <h2
+          class="font-display font-extrabold leading-[0.92] tracking-tight mb-5"
+          style="font-size: clamp(3rem, 10vw, 7rem)"
+        >
+          pick something.<br /><span class="text-sun">rebuild it.</span>
+        </h2>
+        <p class="font-display text-lg text-white/50 leading-relaxed mb-10">
+          Build a working alternative to something you use every day.<br />
+          Ship it open source. Earn the tools to keep building.
+        </p>
+        <div class="flex gap-3 justify-center flex-wrap">
+          <a
+            href="#"
+            class="btn-glow font-display font-bold text-base bg-accent text-white px-8 py-4 rounded-xl border-2 border-accent"
+          >
+            apply to REBUILD →
+          </a>
+          <a
+            href="#"
+            class="font-display text-sm text-white/50 border border-white/15 px-6 py-4 rounded-xl hover:text-white hover:border-white/40 transition-colors"
+          >
+            view example projects
+          </a>
+        </div>
+        <p class="font-mono text-xs text-white/25 mt-12">
+          50 spots · ages 18 &amp; under · all projects open source · time
+          tracked via hackatime
+        </p>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer
+      class="bg-paper px-6 md:px-10 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-line"
+    >
+      <span class="font-display font-extrabold text-sm">REBUILD</span>
+      <div class="flex gap-6 flex-wrap">
+        <a
+          href="#"
+          class="font-mono text-xs text-muted hover:text-ink transition-colors"
+          >GitHub</a
+        >
+        <a
+          href="#"
+          class="font-mono text-xs text-muted hover:text-ink transition-colors"
+          >Hackatime</a
+        >
+        <a
+          href="#"
+          class="font-mono text-xs text-muted hover:text-ink transition-colors"
+          >Hack Club Slack</a
+        >
+      </div>
+      <span class="font-mono text-xs text-muted"
+        >a ysws program · built with ♥</span
+      >
+    </footer>
+
+    <script>
+      /* ── FAQ data ── */
+      const FAQS = [
+        {
+          q: "Who can join?",
+          a: "Any teenager 18 or under. You don't need to be in Hack Club. You don't need prior open source experience. You just need a product you're tired of not understanding.",
+        },
+        {
+          q: "What counts as a valid project?",
+          a: "A deployed technical build — a working web app, CLI tool, or hardware device. It needs a live URL or demo video, open source code on GitHub with a proper README, and a public post about it. No vaporware.",
+        },
+        {
+          q: "Source Track vs Unbound Track?",
+          a: "Source is rebuilding what a product does for free — the public-facing core. Unbound is rebuilding what's behind the paywall and making it free and open source. Unbound earns more because the bar is higher.",
+        },
+        {
+          q: "How does time tracking work?",
+          a: "Coding → Hackatime, runs silently in your editor. Hardware and art → Lapse, which syncs directly to Hackatime so everything counts in one place.",
+        },
+        {
+          q: "How do Bits work?",
+          a: "2 Bits = $1. Source Track earns 7 Bits/hr ($3.50). Unbound Track earns 9 Bits/hr ($4.50). Bits never expire and stack across projects.",
+        },
+        {
+          q: "What's the Viral Boost?",
+          a: "500 Reddit upvotes, 200 GitHub stars, or trending on GitHub in any language = +50 Bits automatically. Funded separately. Stacks with your track rate. LibrePods got this.",
+        },
+      ];
+
+      const list = document.getElementById("faq-list");
+      FAQS.forEach((f, i) => {
+        const item = document.createElement("div");
+        item.className = i < FAQS.length - 1 ? "border-b-2 border-ink" : "";
+        item.innerHTML = `
+        <button class="w-full text-left flex justify-between items-center px-7 py-5 gap-4 hover:bg-warm transition-colors font-display" onclick="toggleFAQ(this)">
+          <span class="font-semibold text-base">${f.q}</span>
+          <span class="text-accent text-xl font-bold flex-shrink-0 transition-transform duration-200">+</span>
+        </button>
+        <div class="overflow-hidden max-h-0 transition-all duration-300 ease-in-out" data-answer>
+          <p class="font-display text-sm text-muted leading-relaxed px-7 pb-5">${f.a}</p>
+        </div>`;
+        list.appendChild(item);
+      });
+
+      function toggleFAQ(btn) {
+        const answer = btn.nextElementSibling;
+        const icon = btn.querySelector("span:last-child");
+        const isOpen =
+          answer.style.maxHeight && answer.style.maxHeight !== "0px";
+        // close all
+        document.querySelectorAll("[data-answer]").forEach((a) => {
+          a.style.maxHeight = "0px";
+        });
+        document
+          .querySelectorAll("[data-answer]")
+          .forEach(
+            (a) =>
+              (a.previousElementSibling.querySelector(
+                "span:last-child",
+              ).style.transform = "rotate(0deg)"),
+          );
+        if (!isOpen) {
+          answer.style.maxHeight = answer.scrollHeight + "px";
+          icon.style.transform = "rotate(45deg)";
+        }
+      }
+
+      /* ── Scroll reveal ── */
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("in");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+
+      /* ── Paywall strikethrough on scroll ── */
+      const strikeObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target
+                .querySelectorAll(".paywall-item")
+                .forEach((item) => item.classList.add("struck"));
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+      document
+        .querySelectorAll(".border-2.border-line.rounded-2xl")
+        .forEach((el) => strikeObs.observe(el));
+    </script>
+  </body>
+</html>
